@@ -1,2 +1,2 @@
-docker build . -t example-frontend
-docker run -p 5001:5001 example-frontend
+docker build . -t frontend
+docker run -p 5001:5001 frontend
