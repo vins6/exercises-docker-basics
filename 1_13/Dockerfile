@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM golang:1.27
 WORKDIR /app
 RUN apt update
 RUN apt-get install -y ca-certificates
