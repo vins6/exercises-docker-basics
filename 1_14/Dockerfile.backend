@@ -1,1 +1,12 @@
 # use here COPY 1_13 .
+FROM golang:1.27
+WORKDIR /app
+RUN apt update
+RUN apt-get install -y ca-certificates
+RUN apt install -y golang-go
+COPY 1_13 . 
+RUN go build
+ENV REQUEST_ORIGIN="http://localhost:5001"
+RUN go test ./... 
+EXPOSE 8080
+ENTRYPOINT ./server
